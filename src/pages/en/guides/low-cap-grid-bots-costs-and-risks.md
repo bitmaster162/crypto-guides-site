@@ -10,7 +10,7 @@ seo_title: "Low-cap Grid Bots: Costs and Risk | Crypto Guides"
 description: "An evidence-bounded engineering guide to grid trading: execution costs, residual inventory, delisting exposure, and the negative Grid OS control replay."
 reviewed: "2026-11-19"
 next_review: "2027-02-19"
-related: [https://crypto.bitevo.work/en/guides/trading-bot-api-keys]
+related: [https://crypto.bitevo.work/en/guides/trading-bot-api-keys, https://crypto.bitevo.work/en/guides/counter-trading-and-signing-chain-safety]
 schema: [Article, BreadcrumbList]
 research_source: "Internal Grid OS research PDFs and source draft; control replay GRID_OS_EDGE_AFTER_COSTS_R1 (18 November 2026); low-cap fill evidence unavailable"
 sources:
@@ -99,6 +99,6 @@ Moving from a research environment to capital deployment needs a separate owner 
 
 A token with a [Binance Monitoring Tag](https://www.binance.com/en/academy/glossary/monitoring-tag) is subject to closer review and **may** face delisting, but the tag is **not** itself a delisting announcement. Check official venue notices rather than treating any fabricated 0–100 score as a reliable prediction.
 
-Use read-only credentials for monitoring. Do not grant trade or withdrawal permissions to processes that do not need them. Separate test and production environments, scope permissions and apply available IP restrictions. [Binance recommends least-privilege API keys and IP restrictions](https://www.binance.com/en/academy/articles/what-are-api-keys-and-security-types). A defensible research setup also logs intent versus confirmed effect, fails closed when execution status is unknown, and gives an owner independent stop authority—with behavior tested for the specific venue.
+Use read-only credentials for monitoring. Do not grant trade or withdrawal permissions to processes that do not need them. Separate test and production environments, scope permissions and apply available IP restrictions. [Binance recommends least-privilege API keys and IP restrictions](https://www.binance.com/en/academy/articles/what-are-api-keys-and-security-types). A defensible research setup also logs intent versus confirmed effect, fails closed when execution status is unknown, and gives an owner independent stop authority—with behavior tested for the specific venue. For least-privilege API key scoping see [Guide #1 on trading-bot API key security](https://crypto.bitevo.work/en/guides/trading-bot-api-keys); for signing-chain isolation and independent stop controls see [Guide #5 on counter-trading and signing-chain safety](https://crypto.bitevo.work/en/guides/counter-trading-and-signing-chain-safety).
 
 **Evidence boundary:** official public sources support the grid mechanism, fee/slippage concepts, funding and listing-risk labels. The internal replay supports only the outputs of its **specified control model**. It does not verify low-cap profitability, loss containment, fillability or a safe parameter set. Total capital loss remains possible.

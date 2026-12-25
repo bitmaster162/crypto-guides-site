@@ -652,6 +652,11 @@ export function getStaticPaths() {
 
 	const { title, date, category, eyebrow, desc, agent_summary, contracts, rpc_endpoints, constants, safety_guards, content_ru, reviewed, next_review, sources } = Astro.props;
 
+// Only the table is markup in this article. Its HTML and RSS examples are prose.
+const guideContent = Astro.params.slug === 'struktura-json-dlya-discover'
+	? content_ru.replace(/<(?!\/?(?:table|thead|tbody|tr|td|th)>)/g, '&lt;')
+	: content_ru;
+
 // GEO Phase 4 (2026-07-03): Quick Answer + Article JSON-LD
 const qaPoints = (agent_summary || desc || "")
 	.split(/(?<=[.!?])\s+/)
@@ -803,7 +808,7 @@ const ldArticle = JSON.stringify({
 			<!-- Content RU -->
 			<div class="article-content">
 				<h2>Руководство по интеграции</h2>
-				<div class="content-text" set:html={content_ru.replace(/\n/g, '<br>')} />
+				<div class="content-text" set:html={guideContent.replace(/\n/g, '<br>')} />
 			</div>
 		</div>
 	</article>

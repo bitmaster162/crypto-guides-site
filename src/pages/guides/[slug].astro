@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { renderGuideBody } from '../../lib/guide-body.mjs';
 
 export function getStaticPaths() {
 	return [
@@ -652,10 +653,7 @@ export function getStaticPaths() {
 
 	const { title, date, category, eyebrow, desc, agent_summary, contracts, rpc_endpoints, constants, safety_guards, content_ru, reviewed, next_review, sources } = Astro.props;
 
-// Only the table is markup in this article. Its HTML and RSS examples are prose.
-const guideContent = Astro.params.slug === 'struktura-json-dlya-discover'
-	? content_ru.replace(/<(?!\/?(?:table|thead|tbody|tr|td|th)>)/g, '&lt;')
-	: content_ru;
+const guideContent = renderGuideBody(content_ru);
 
 // GEO Phase 4 (2026-07-03): Quick Answer + Article JSON-LD
 const qaPoints = (agent_summary || desc || "")
@@ -808,7 +806,7 @@ const ldArticle = JSON.stringify({
 			<!-- Content RU -->
 			<div class="article-content">
 				<h2>Руководство по интеграции</h2>
-				<div class="content-text" set:html={guideContent.replace(/\n/g, '<br>')} />
+				<div class="content-text" set:html={guideContent} />
 			</div>
 		</div>
 	</article>

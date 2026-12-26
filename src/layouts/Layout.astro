@@ -149,6 +149,31 @@ const ruDisclaimer = 'Здесь — личная практика и иссле
 
   a { color: inherit; text-decoration: none; }
 
+  /* Keep long references inside the column. Let wide tables scroll locally. */
+  .article-page { overflow-wrap: anywhere; }
+  .article-page pre { max-width: 100%; overflow-x: auto; }
+  .article-table {
+    max-width: 100%;
+    overflow-x: auto;
+    margin-block: 1rem;
+  }
+  .article-table:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+  .article-table table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .article-table :is(th, td) {
+    border: 1px solid var(--line);
+    min-width: 7rem;
+    padding: 0.55rem 0.7rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .article-table th { color: var(--blue); background: var(--paper-soft); }
+
   .site-header {
     position: fixed;
     top: 0;

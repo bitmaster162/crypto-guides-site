@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { redirects } from '../../vercel.json';
 import taxonomyPolicy from '../data/public-taxonomy-policy.json';
 const taxonomyPolicyJson = JSON.stringify(taxonomyPolicy).replace(/</g, '\\u003c');
 ---
@@ -40,6 +41,7 @@ const taxonomyPolicyJson = JSON.stringify(taxonomyPolicy).replace(/</g, '\\u003c
       </div>
       <div
         id="home-guide-list"
+        data-redirect-sources={JSON.stringify(redirects.map(({ source }) => source))}
         class="guides-grid"
         data-index-source="/guides-index.json"
         data-canonical-source="/api/public-guides.json"
@@ -130,13 +132,15 @@ const taxonomyPolicyJson = JSON.stringify(taxonomyPolicy).replace(/</g, '\\u003c
           }
         }
 
+        if (!list?.dataset.redirectSources) throw new Error('redirect sources missing');
+        const redirected = new Set<string>(JSON.parse(list.dataset.redirectSources));
         const featured = merged
           .filter((record) => record.canonicalRole !== 'SUPERSEDED_HISTORICAL_REVISION')
+          .filter((record) => !redirected.has('/guides/' + encodeURIComponent(record.slug)))
           .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(a.slug).localeCompare(String(b.slug)))
           .slice(0, 12);
 
         if (count) count.textContent = `${featured.length} из ${merged.length} · superseded не промотируются`;
-        if (!list) return;
         list.innerHTML = featured.map((record) => {
           const category = publicCategory(record);
           return `

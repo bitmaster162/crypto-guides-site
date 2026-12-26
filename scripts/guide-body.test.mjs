@@ -55,3 +55,13 @@ test('existing editorial table classes remain available', () => {
     assert.ok(renderGuideBody(source).includes('<table class="' + name + '">'));
   }
 });
+
+test('the Quick Answer template copies as source and keeps adjacent editorial markup', () => {
+  const source = '<!-- Answer Capsule --><p><strong>[Ключевая концепция/термин]</strong> &amp; <em>ETH</em></p>';
+  const { text, tags } = inspect(source + '\n<strong>Next</strong>\n' + sample);
+  assert.ok(renderGuideBody(source).startsWith('<span class="guide-source">'));
+  assert.equal(text, source + 'Next\n  Metric\n1 < 2\n');
+  assert.equal(tags.filter(t => t === 'strong').length, 1);
+  assert.ok(inspect('<ul>\n<li>B</li>\n</ul>').tags.includes('ul'));
+  assert.equal(tags.filter(t => t === 'table').length, 1);
+});

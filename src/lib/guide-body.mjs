@@ -6,7 +6,12 @@ const inline = /<(?!\/?(?:strong|code|b)>|br\/?>|ul>(?=\s*<li>)|\/ul>|\/?li>)/g;
 const cells = /<(?!table(?: class="(?:table-comparison|scio-table)")?>|\/table>|\/?(?:thead|tbody|tr|th|td|strong|code|b)>|br\/?>)/g;
 
 function prose(text) {
-  return text.replace(inline, '&lt;').replace(/\n/g, '<br>');
+  // The Quick Answer template starts with a comment. Its entire line is source.
+  return text.split(/(^[ \t]*<!--.*$)/gm).map((part, i) => {
+    if (i % 2 === 0) return part.replace(inline, '&lt;').replace(/\n/g, '<br>');
+    const source = part.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    return '<span class="guide-source">' + source + '</span>';
+  }).join('');
 }
 
 export function renderGuideBody(text) {
